@@ -1,0 +1,280 @@
+:root {
+  --bg-gelap: #0d0809;
+  --bg-kartu: #161011;
+  --bg-kotak: #211517;
+  --warna-marun: #4a151b;
+  --warna-krem: #e8d5c8;
+  --teks-utama: #f2e6de;
+  --teks-redup: #b09e96;
+  --garis-tipis: rgba(232, 213, 200, 0.15);
+  --font-utama: "Segoe UI", system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-utama);
+  background-color: var(--bg-gelap);
+  color: var(--teks-utama);
+  line-height: 26px;
+  padding: 16px;
+}
+
+/* Bikin layoutnya stay di tengah & rapi */
+.navbar,
+main,
+.footer {
+  max-width: 960px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* GERAKAN HALUS HERO SAAT DIBUKA */
+@keyframes munculPelan {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero {
+  animation: munculPelan 0.7s ease-out;
+}
+
+/* NAVIGASI ATAS & HAMBURGER BIAR ON POINT */
+.navbar {
+  position: sticky;
+  top: 12px;
+  z-index: 100;
+  background-color: #260b0f;
+  border: 1px solid var(--garis-tipis);
+  border-radius: 50px;
+  padding: 12px 24px;
+  margin-bottom: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.logo {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--warna-krem);
+  text-decoration: none;
+}
+
+.menu {
+  display: flex;
+  gap: 18px;
+}
+
+.menu a {
+  color: var(--teks-utama);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: color 0.25s ease;
+}
+
+.menu a:hover {
+  color: var(--warna-krem);
+}
+
+/* Checkbox hamburger disembunyikan */
+.toggle-menu {
+  display: none;
+}
+
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+}
+
+.hamburger span {
+  width: 24px;
+  height: 2px;
+  background-color: var(--warna-krem);
+  transition:
+    transform 0.3s ease,
+    opacity 0.3s ease;
+}
+
+/*KOMPONEN KARTU & TEKS BIAR ON POINT*/
+.card {
+  background-color: var(--bg-kartu);
+  border: 1px solid var(--garis-tipis);
+  border-radius: 24px;
+  padding: 24px;
+  margin-bottom: 24px;
+  scroll-margin-top: 80px;
+}
+
+.card-accent {
+  background: linear-gradient(160deg, var(--warna-marun), #240a0d);
+}
+
+.tag {
+  display: inline-block;
+  background-color: var(--warna-marun);
+  border: 1px solid var(--garis-tipis);
+  color: var(--warna-krem);
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 4px 14px;
+  border-radius: 50px;
+  margin-bottom: 12px;
+}
+
+h1,
+h2,
+h3 {
+  color: var(--warna-krem);
+  margin-bottom: 8px;
+}
+
+h1 {
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+}
+
+h2 {
+  font-size: 1.4rem;
+}
+
+p {
+  color: var(--teks-redup);
+  font-size: 0.95rem;
+  margin-bottom: 12px;
+}
+
+.subtitle {
+  margin-bottom: 18px;
+}
+
+/* Tombol */
+.btn-group {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 10px 20px;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    transform 0.2s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn-primary {
+  background-color: var(--warna-krem);
+  color: var(--bg-gelap);
+  border: 1px solid var(--warna-krem);
+}
+
+.btn-primary:hover {
+  background-color: #ffffff;
+}
+
+.btn-outline {
+  background-color: transparent;
+  color: var(--warna-krem);
+  border: 1px solid var(--warna-krem);
+}
+
+.btn-outline:hover {
+  background-color: rgba(232, 213, 200, 0.15);
+}
+
+/* HERO SECTION */
+.hero-img {
+  width: 100%;
+  height: 340px;
+  object-fit: cover;
+  object-position: center 20%;
+  border-radius: 16px;
+  margin-bottom: 20px;
+  display: block;
+}
+
+/* LAYOUT GRID */
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+/* About & Education */
+.about-img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  object-position: center 20%;
+  border-radius: 16px;
+  margin-bottom: 16px;
+  display: block;
+}
+
+.edu-box {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.edu-item {
+  background-color: rgba(0, 0, 0, 0.3);
+  border-left: 4px solid var(--warna-krem);
+  padding: 10px 14px;
+  border-radius: 0 10px 10px 0;
+}
+
+.edu-item span {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--teks-redup);
+}
+
+.motto {
+  background-color: rgba(0, 0, 0, 0.3);
+  padding: 14px;
+  border-radius: 12px;
+}
+
+.motto span {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--warna-krem);
+}
+
+.motto p {
+  font-style: italic;
+  color: var(--teks-utama);
+  margin-bottom: 0;
+  margin-top: 4px;
+}
