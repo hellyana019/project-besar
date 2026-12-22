@@ -278,3 +278,23 @@ p {
   margin-bottom: 0;
   margin-top: 4px;
 }
+
+/* SKILLS (Flexbox) */
+.skill-list {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.skill-box {
+  flex: 1 1 250px;
+  background-color: var(--bg-kotak);
+  border: 1px solid var(--garis-tipis);
+  border-radius: 16px;
+  padding: 18px;
+  transition: border-color 0.25s ease;
+}
+
+.skill-box:hover {
+  border-color: var(--warna-krem);
+}
